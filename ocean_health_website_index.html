@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocean Health</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B2545;
+    --navy-2: #13315C;
+    --teal: #3FB8AF;
+    --teal-ink: #0F766E;
+    --teal-tint: #E6F6F4;
+    --ink: #0B2545;
+    --body: #3D4B5C;
+    --muted: #5B6878;
+    --line: #DCE4EC;
+    --paper: #FFFFFF;
+    --soft: #F5F8FB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); }
+  body {
+    font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--teal-ink); text-decoration: none; }
+  a:hover { color: var(--navy); text-decoration: underline; }
+  h1, h2, h3 { color: var(--ink); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  h1 { font-size: 56px; }
+  h2 { font-size: 36px; }
+  h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+  p { text-wrap: pretty; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 52px; padding: 0 28px; border-radius: 10px;
+    font: inherit; font-weight: 700; font-size: 16px; border: 2px solid transparent;
+    cursor: pointer; white-space: nowrap; text-decoration: none;
+  }
+  .btn:hover { text-decoration: none; }
+  .btn-primary { background: var(--teal-ink); color: #fff; }
+  .btn-primary:hover { background: var(--navy); color: #fff; }
+  .btn-outline { background: transparent; color: var(--navy); border-color: var(--navy); }
+  .btn-outline:hover { background: var(--navy); color: #fff; }
+  .btn-light { background: #fff; color: var(--navy); }
+  .btn-light:hover { background: var(--teal-tint); color: var(--navy); }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal-ink); margin-bottom: 14px; }
+
+  /* Nav */
+  header.nav { border-bottom: 1px solid var(--line); background: #fff; }
+  .nav .wrap { display: flex; align-items: center; gap: 32px; height: 80px; }
+  .wordmark { font-size: 24px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; white-space: nowrap; }
+  .wordmark span { color: var(--teal-ink); }
+  .nav-links { display: flex; gap: 26px; flex: 1; justify-content: flex-start; flex-wrap: wrap; }
+  .nav-links a { color: var(--navy); font-size: 15px; font-weight: 600; }
+  .nav-links a:hover { color: var(--teal-ink); text-decoration: none; }
+  .nav .btn { height: 44px; padding: 0 20px; font-size: 15px; }
+
+  /* Hero */
+  .hero { padding: 88px 0 96px; background: linear-gradient(180deg, var(--teal-tint) 0%, #fff 100%); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 64px; align-items: center; }
+  .hero-sub { font-size: 20px; color: var(--body); margin-top: 24px; max-width: 520px; }
+  .hero-actions { display: flex; gap: 14px; margin-top: 36px; flex-wrap: wrap; }
+  .search {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 32px; box-shadow: 0 18px 40px -20px rgba(11, 37, 69, 0.25);
+  }
+  .search h2 { font-size: 22px; margin-bottom: 6px; }
+  .search > p { font-size: 15px; color: var(--muted); margin-bottom: 22px; }
+  .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  .field label { font-size: 14px; font-weight: 700; color: var(--navy); }
+  .field select, .field input {
+    font: inherit; font-size: 16px; color: var(--ink); height: 52px;
+    border: 1px solid #B9C6D3; border-radius: 10px; padding: 0 14px; background: #fff; width: 100%;
+  }
+  .field select:focus, .field input:focus { outline: 3px solid var(--teal); outline-offset: 1px; }
+  .search .btn { width: 100%; }
+
+  /* Ocean band */
+  .waves { display: block; width: 100%; height: 140px; background: #fff; line-height: 0; }
+  .waves svg { display: block; width: 100%; height: 100%; }
+
+  /* Quick actions */
+  .quick { padding: 96px 0; }
+  .quick-head { margin-bottom: 48px; max-width: 640px; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .card { border: 1px solid var(--line); border-radius: 16px; padding: 36px 32px; display: flex; flex-direction: column; gap: 14px; background: #fff; }
+  .card .icon { width: 48px; height: 48px; border-radius: 12px; background: var(--teal-tint); position: relative; margin-bottom: 8px; }
+  .card .icon::before, .card .icon::after { content: ""; position: absolute; background: var(--teal-ink); border-radius: 2px; }
+  .card.c1 .icon::before { left: 14px; top: 12px; width: 20px; height: 20px; border-radius: 4px; background: none; border: 2px solid var(--teal-ink); border-top-width: 6px; }
+  .card.c1 .icon::after { left: 14px; top: 24px; width: 20px; height: 2px; }
+  .card.c2 .icon::before { left: 12px; top: 22px; width: 24px; height: 3px; }
+  .card.c2 .icon::after { left: 22px; top: 12px; width: 3px; height: 24px; }
+  .card.c3 .icon::before { left: 14px; top: 13px; width: 20px; height: 22px; border-radius: 3px; background: none; border: 2px solid var(--teal-ink); }
+  .card.c3 .icon::after { left: 19px; top: 21px; width: 10px; height: 2px; }
+  .card p { font-size: 16px; color: var(--body); flex: 1; }
+  .card a { font-weight: 700; font-size: 16px; }
+
+  /* Feature */
+  .feature { padding: 96px 0; background: var(--soft); }
+  .feature .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; }
+  .feature p { font-size: 18px; margin-top: 20px; max-width: 480px; }
+  .feature .more { display: inline-block; margin-top: 28px; font-weight: 700; }
+  .phone {
+    position: relative; justify-self: center; width: 320px; height: 460px;
+    background: var(--navy); border-radius: 44px; padding: 14px;
+    box-shadow: 0 30px 60px -30px rgba(11, 37, 69, 0.5);
+  }
+  .screen { position: relative; width: 100%; height: 100%; background: #fff; border-radius: 32px; overflow: hidden; padding: 52px 20px 20px; }
+  .notch { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 96px; height: 26px; background: var(--navy); border-radius: 14px; }
+  .screen-head { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--navy); position: relative; }
+  .avatar::after { content: ""; position: absolute; left: 13px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--teal); }
+  .screen-head strong { color: var(--ink); font-size: 15px; display: block; line-height: 1.2; }
+  .screen-head small { color: var(--muted); font-size: 12px; }
+  .bubble { border-radius: 16px; padding: 14px 16px; font-size: 14px; line-height: 1.45; max-width: 88%; }
+  .bubble.in { background: var(--teal-tint); color: var(--ink); border-bottom-left-radius: 4px; }
+  .bubble.out { background: var(--navy); color: #fff; margin-left: auto; border-bottom-right-radius: 4px; }
+  .bubble + .bubble { margin-top: 10px; }
+  .bubble.out + .bubble.in { margin-top: 12px; }
+  .stamp { text-align: center; font-size: 12px; color: var(--muted); margin: 6px 0 14px; }
+  .chip-row { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .chip { border: 1.5px solid var(--teal-ink); color: var(--teal-ink); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; }
+  .ring { position: absolute; border-radius: 50%; border: 2px solid var(--teal); opacity: 0.35; }
+  .ring.r1 { width: 420px; height: 420px; left: -50px; top: 20px; z-index: -1; }
+  .ring.r2 { width: 300px; height: 300px; right: -90px; bottom: -40px; z-index: -1; }
+  .feature .visual { position: relative; display: flex; justify-content: center; }
+
+  /* CTA */
+  .cta { padding: 88px 0; }
+  .cta-box {
+    background: var(--navy); border-radius: 24px; padding: 64px 56px;
+    display: flex; align-items: center; justify-content: space-between; gap: 40px;
+  }
+  .cta-box h2 { color: #fff; font-size: 34px; max-width: 560px; }
+  .cta-box .eyebrow { color: var(--teal); }
+
+  /* Footer */
+  footer { background: var(--soft); border-top: 1px solid var(--line); padding: 72px 0 40px; }
+  .foot-grid { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .foot-grid .wordmark { display: block; margin-bottom: 14px; }
+  .foot-brand p { font-size: 15px; color: var(--muted); max-width: 280px; }
+  .foot-col h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--navy); margin-bottom: 16px; font-weight: 800; }
+  .foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .foot-col a { color: var(--body); font-size: 15px; }
+  .foot-col a:hover { color: var(--teal-ink); }
+  .copy { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+
+  /* Responsive: half-width panels (~960px) and narrower */
+  @media (max-width: 1100px) {
+    h1 { font-size: 46px; }
+    .wrap { padding: 0 36px; }
+    .nav .wrap { gap: 20px; }
+    .nav-links { gap: 18px; }
+    .nav-links a { font-size: 14px; }
+    .hero .wrap { gap: 40px; }
+    .cards { grid-template-columns: 1fr; }
+    .card { flex-direction: row; align-items: flex-start; gap: 24px; }
+    .card .icon { flex-shrink: 0; margin-bottom: 0; }
+    .card .text { display: flex; flex-direction: column; gap: 8px; }
+    .card a { align-self: flex-start; }
+    .feature .wrap { gap: 48px; }
+    .cta-box { padding: 48px 40px; }
+    .foot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .foot-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 860px) {
+    .nav .wrap { flex-wrap: wrap; height: auto; padding-top: 16px; padding-bottom: 16px; }
+    .nav-links { order: 3; width: 100%; }
+    .hero .wrap, .feature .wrap { grid-template-columns: 1fr; }
+    .hero { padding: 64px 0; }
+    .hero .wrap { gap: 48px; }
+    .feature .visual { order: -1; }
+    .cta-box { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 560px) {
+    h1 { font-size: 38px; }
+    h2 { font-size: 30px; }
+    .wrap { padding: 0 22px; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .card { flex-direction: column; }
+    .cta-box { padding: 40px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="wordmark" href="#">Ocean <span>Health</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#">Find a Doctor</a>
+      <a href="#">Appointments</a>
+      <a href="#">Referrals</a>
+      <a href="#">Insurance</a>
+      <a href="#">Patient Resources</a>
+    </nav>
+    <a class="btn btn-outline" href="#">Patient Sign In</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Care that fits your life.</h1>
+        <p class="hero-sub">Find a provider near you, book your visits, and keep track of your care in one place, whatever your schedule looks like.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#">Find a Doctor</a>
+          <a class="btn btn-outline" href="#">Schedule an Appointment</a>
+        </div>
+      </div>
+
+      <form class="search" onsubmit="return false">
+        <h2>Find a doctor</h2>
+        <p>Search by specialty and location.</p>
+        <div class="field">
+          <label for="specialty">Specialty</label>
+          <select id="specialty">
+            <option>Select a specialty</option>
+            <option>Primary Care</option>
+            <option>Orthopedics</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="zip">ZIP code</label>
+          <input id="zip" type="text" inputmode="numeric" placeholder="Enter ZIP code">
+        </div>
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="waves" aria-hidden="true">
+    <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+      <path fill="#E6F6F4" d="M0 60 C240 20 480 100 720 60 C960 20 1200 100 1440 60 L1440 140 L0 140 Z"/>
+      <path fill="#A9E3DD" d="M0 85 C200 55 420 115 680 85 C940 55 1180 115 1440 80 L1440 140 L0 140 Z"/>
+      <path fill="#3FB8AF" d="M0 110 C260 90 500 130 760 108 C1020 86 1240 128 1440 105 L1440 140 L0 140 Z"/>
+      <path fill="#0B2545" d="M0 128 C300 112 560 140 840 124 C1100 110 1300 136 1440 126 L1440 140 L0 140 Z"/>
+    </svg>
+  </div>
+
+  <section class="quick">
+    <div class="wrap">
+      <div class="quick-head">
+        <p class="eyebrow">Quick actions</p>
+        <h2>Get what you need, faster.</h2>
+      </div>
+      <div class="cards">
+        <article class="card c1">
+          <span class="icon" aria-hidden="true"></span>
+          <div class="text">
+            <h3>Schedule or reschedule an appointment</h3>
+            <p>Find a time that works for you and manage your upcoming visits.</p>
+          </div>
+          <a href="#">Go to appointments &rarr;</a>
+        </article>
+        <article class="card c2">
+          <span class="icon" aria-hidden="true"></span>
+          <div class="text">
+            <h3>Request a specialist referral</h3>
+            <p>Ask your primary care provider to connect you with a specialist.</p>
+          </div>
+          <a href="#">Start a referral &rarr;</a>
+        </article>
+        <article class="card c3">
+          <span class="icon" aria-hidden="true"></span>
+          <div class="text">
+            <h3>Check your insurance coverage</h3>
+            <p>Review what your plan includes before you book a visit.</p>
+          </div>
+          <a href="#">View coverage &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Stay on track</p>
+        <h2>Appointment reminders by text</h2>
+        <p>Get a short text message before your visit with the details you need. Reply to confirm, or contact your care team if you need to change plans.</p>
+        <a class="more" href="#">Turn on text reminders &rarr;</a>
+      </div>
+      <div class="visual">
+        <span class="ring r1" aria-hidden="true"></span>
+        <span class="ring r2" aria-hidden="true"></span>
+        <div class="phone" role="img" aria-label="Illustration of a text reminder on a phone">
+          <div class="screen">
+            <span class="notch" aria-hidden="true"></span>
+            <div class="screen-head">
+              <span class="avatar" aria-hidden="true"></span>
+              <div>
+                <strong>Ocean Health</strong>
+                <small>Text messages</small>
+              </div>
+            </div>
+            <div class="stamp">Today</div>
+            <div class="bubble in">Hi, this is a reminder that you have an upcoming appointment.</div>
+            <div class="bubble out">Confirm</div>
+            <div class="bubble in">Thanks. Your appointment is confirmed.</div>
+            <div class="chip-row">
+              <span class="chip">Confirm</span>
+              <span class="chip">Reschedule</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta-box">
+        <div>
+          <p class="eyebrow">Support</p>
+          <h2>Need help with an appointment or referral?</h2>
+        </div>
+        <a class="btn btn-light" href="#">Call us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="wordmark" href="#">Ocean <span>Health</span></a>
+        <p>Care that fits your life.</p>
+      </div>
+      <div class="foot-col">
+        <h3>About</h3>
+        <ul>
+          <li><a href="#">About Ocean Health</a></li>
+          <li><a href="#">Our Locations</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>Patients</h3>
+        <ul>
+          <li><a href="#">Find a Doctor</a></li>
+          <li><a href="#">Appointments</a></li>
+          <li><a href="#">Referrals</a></li>
+          <li><a href="#">Patient Resources</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="#">Privacy Notice</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">&copy; 2026 Ocean Health. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
